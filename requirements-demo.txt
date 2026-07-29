@@ -1,0 +1,6 @@
+# Extra dependency for the Streamlit presentation layer only.
+# The library and CLI do not import it, so install this only to run demo_app.py.
+#
+#   pip install -r requirements.txt -r requirements-demo.txt
+
+streamlit>=1.40

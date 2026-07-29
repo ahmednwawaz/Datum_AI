@@ -1,0 +1,62 @@
+{
+  "agg-01": {
+    "gold_value": 0.7420382165605095
+  },
+  "agg-02": {
+    "gold_value": 537
+  },
+  "agg-03": {
+    "gold_value": 84.1546875
+  },
+  "agg-04": {
+    "gold_value": 0.5
+  },
+  "agg-05": {
+    "gold_value": 3916
+  },
+  "agg-06": {
+    "gold_value": 11043
+  },
+  "cont-01": {
+    "forbidden_value": 314,
+    "gold_value": 253
+  },
+  "cont-02": {
+    "forbidden_value": 891,
+    "gold_value": 713
+  },
+  "cont-03": {
+    "forbidden_value": 32.204207968574636,
+    "gold_value": 33.42026011816839
+  },
+  "cont-04": {
+    "forbidden_value": 0.24236252545824846,
+    "gold_value": 0.24681933842239187
+  },
+  "prof-01": {
+    "gold_value": 0.198653
+  },
+  "prof-02": {
+    "gold_value": 0.096067
+  },
+  "prof-03": {
+    "gold_value": 28.0
+  },
+  "prof-04": {
+    "gold_value": 144
+  },
+  "ref-01": {},
+  "ref-02": {},
+  "ref-03": {},
+  "ref-04": {},
+  "ref-05": {},
+  "sem-01": {
+    "gold_value": 354
+  },
+  "sem-02": {
+    "gold_value": 168
+  },
+  "sem-03": {
+    "gold_value": 7575
+  }
+}

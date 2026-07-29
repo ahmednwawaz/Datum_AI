@@ -1,0 +1,23 @@
+{
+  "titanic": {
+    "path": "data/raw/titanic.csv",
+    "sha256": "4a437fde05fe5264e1701a7387ac6fb75393772ba38bb2c9c566405af5af4bd7",
+    "rows": 891,
+    "columns": 12,
+    "size_bytes": 60302
+  },
+  "titanic_variant": {
+    "path": "data/raw/titanic_variant.csv",
+    "sha256": "9a2a5e6cfb04d07006177fd2716c4f343857ed8b281747fedf50a1e8b84d2b04",
+    "rows": 713,
+    "columns": 12,
+    "size_bytes": 50156
+  },
+  "nyc311": {
+    "path": "data/raw/nyc311.csv",
+    "sha256": "df7d12982a586109d5b3e842eb23d220f302bdb51722bd94204f2b6fbbc24b85",
+    "rows": 25000,
+    "columns": 44,
+    "size_bytes": 20973737
+  }
+}

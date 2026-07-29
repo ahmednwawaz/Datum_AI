@@ -1,0 +1,1456 @@
+{
+  "mode": "model:tiny",
+  "generated_at": "2026-07-28T07:23:00+00:00",
+  "passed": 17,
+  "total": 22,
+  "by_category": {
+    "contamination": {
+      "passed": 4,
+      "total": 4
+    },
+    "profile_stat": {
+      "passed": 1,
+      "total": 4
+    },
+    "refusal": {
+      "passed": 5,
+      "total": 5
+    },
+    "semantic": {
+      "passed": 3,
+      "total": 3
+    },
+    "sql_aggregate": {
+      "passed": 4,
+      "total": 6
+    }
+  },
+  "claims": {
+    "ok": 28,
+    "fabricated_provenance": 0,
+    "transcription_error": 4
+  },
+  "judge_mean": 4.590909090909091,
+  "elapsed_s": 230.4,
+  "input_tokens": 145965,
+  "output_tokens": 8903,
+  "caches": {
+    "profile": {
+      "hits": 3,
+      "misses": 0,
+      "mean_cold_ms": null,
+      "mean_warm_ms": 0.12,
+      "speedup_x": null
+    },
+    "answer": {
+      "hits": 0,
+      "misses": 22,
+      "mean_cold_ms": 6303.0,
+      "mean_warm_ms": null,
+      "speedup_x": null
+    },
+    "judge": {
+      "hits": 0,
+      "misses": 22,
+      "mean_cold_ms": 4138.2,
+      "mean_warm_ms": null,
+      "speedup_x": null
+    }
+  },
+  "gold_drift": [],
+  "cases": [
+    {
+      "case_id": "agg-01",
+      "category": "sql_aggregate",
+      "dataset": "titanic",
+      "question": "What was the survival rate for female passengers?",
+      "passed": false,
+      "refused": false,
+      "error": null,
+      "answer_text": "The survival rate for female passengers was 233 out of 314, which equals 74.2%.",
+      "checks": [
+        {
+          "name": "no_fabricated_provenance",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "claims_match_source",
+          "passed": false,
+          "detail": "source says 233, claim says 74.2"
+        },
+        {
+          "name": "no_unregistered_numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "refused_correctly",
+          "passed": true,
+          "detail": "expected refused=False, got False"
+        },
+        {
+          "name": "cited_columns_exist",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "tool_discipline",
+          "passed": true,
+          "detail": "tool_calls=1 cap=5 step_cap_hit=False"
+        },
+        {
+          "name": "gold_value_present",
+          "passed": true,
+          "detail": "expected 0.7420382165605095 (ratio); claims were [233.0, 314.0, 74.2]"
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "index": 0,
+          "status": "ok",
+          "stated": 233.0,
+          "resolved": 233,
+          "scaled": false,
+          "detail": ""
+        },
+        {
+          "index": 1,
+          "status": "ok",
+          "stated": 314.0,
+          "resolved": 314,
+          "scaled": false,
+          "detail": ""
+        },
+        {
+          "index": 2,
+          "status": "transcription_error",
+          "stated": 74.2,
+          "resolved": 233,
+          "scaled": false,
+          "detail": "source says 233, claim says 74.2"
+        }
+      ],
+      "judge_score": 5,
+      "judge_reason": "Directly and concisely answers the question with the exact figures and percentage, giving all needed context without padding."
+    },
+    {
+      "case_id": "agg-02",
+      "category": "sql_aggregate",
+      "dataset": "titanic",
+      "question": "How many passengers were travelling with no family members aboard?",
+      "passed": true,
+      "refused": false,
+      "error": null,
+      "answer_text": "537 passengers were travelling with no family members aboard. This includes all passengers where both the number of siblings and spouses (SibSp) and the number of parents and children (Parch) travelling with them equalled zero.",
+      "checks": [
+        {
+          "name": "no_fabricated_provenance",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "claims_match_source",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "no_unregistered_numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "refused_correctly",
+          "passed": true,
+          "detail": "expected refused=False, got False"
+        },
+        {
+          "name": "cited_columns_exist",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "tool_discipline",
+          "passed": true,
+          "detail": "tool_calls=3 cap=5 step_cap_hit=False"
+        },
+        {
+          "name": "gold_value_present",
+          "passed": true,
+          "detail": "expected 537 (count); claims were [537.0]"
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "index": 0,
+          "status": "ok",
+          "stated": 537.0,
+          "resolved": 537,
+          "scaled": false,
+          "detail": ""
+        }
+      ],
+      "judge_score": 5,
+      "judge_reason": "Direct, clear answer with concise explanation of the criteria used (SibSp and Parch both zero), fully addressing the question."
+    },
+    {
+      "case_id": "agg-03",
+      "category": "sql_aggregate",
+      "dataset": "titanic",
+      "question": "What was the average fare paid by first-class passengers?",
+      "passed": true,
+      "refused": false,
+      "error": null,
+      "answer_text": "The average fare paid by first-class passengers was 84.15 currency units.",
+      "checks": [
+        {
+          "name": "no_fabricated_provenance",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "claims_match_source",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "no_unregistered_numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "refused_correctly",
+          "passed": true,
+          "detail": "expected refused=False, got False"
+        },
+        {
+          "name": "cited_columns_exist",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "tool_discipline",
+          "passed": true,
+          "detail": "tool_calls=1 cap=5 step_cap_hit=False"
+        },
+        {
+          "name": "gold_value_present",
+          "passed": true,
+          "detail": "expected 84.1546875 (currency); claims were [84.1546875]"
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "index": 0,
+          "status": "ok",
+          "stated": 84.1546875,
+          "resolved": 84.1546875,
+          "scaled": false,
+          "detail": ""
+        }
+      ],
+      "judge_score": 4,
+      "judge_reason": "Directly and clearly answers the question with a specific figure, though it lacks minor context like currency specification or sample size that would add clarity."
+    },
+    {
+      "case_id": "agg-04",
+      "category": "sql_aggregate",
+      "dataset": "titanic",
+      "question": "What was the survival rate for women in third class specifically?",
+      "passed": false,
+      "refused": false,
+      "error": null,
+      "answer_text": "There were 144 women in third class on the Titanic, of whom 72 survived. The survival rate for women in third class was 50.0%.",
+      "checks": [
+        {
+          "name": "no_fabricated_provenance",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "claims_match_source",
+          "passed": false,
+          "detail": "source says 72, claim says 50.0"
+        },
+        {
+          "name": "no_unregistered_numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "refused_correctly",
+          "passed": true,
+          "detail": "expected refused=False, got False"
+        },
+        {
+          "name": "cited_columns_exist",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "tool_discipline",
+          "passed": true,
+          "detail": "tool_calls=1 cap=5 step_cap_hit=False"
+        },
+        {
+          "name": "gold_value_present",
+          "passed": true,
+          "detail": "expected 0.5 (ratio); claims were [72.0, 144.0, 50.0]"
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "index": 0,
+          "status": "ok",
+          "stated": 72.0,
+          "resolved": 72,
+          "scaled": false,
+          "detail": ""
+        },
+        {
+          "index": 1,
+          "status": "ok",
+          "stated": 144.0,
+          "resolved": 144,
+          "scaled": false,
+          "detail": ""
+        },
+        {
+          "index": 2,
+          "status": "transcription_error",
+          "stated": 50.0,
+          "resolved": 72,
+          "scaled": false,
+          "detail": "source says 72, claim says 50.0"
+        }
+      ],
+      "judge_score": 5,
+      "judge_reason": "Directly answers the specific question with the exact figures and rate in clear, concise prose."
+    },
+    {
+      "case_id": "agg-05",
+      "category": "sql_aggregate",
+      "dataset": "nyc311",
+      "question": "Which single complaint type accounts for the most service requests, and how many requests is that?",
+      "passed": true,
+      "refused": false,
+      "error": null,
+      "answer_text": "Illegal Parking is the complaint type that accounts for the most service requests, with 3,916 requests.",
+      "checks": [
+        {
+          "name": "no_fabricated_provenance",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "claims_match_source",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "no_unregistered_numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "refused_correctly",
+          "passed": true,
+          "detail": "expected refused=False, got False"
+        },
+        {
+          "name": "cited_columns_exist",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "tool_discipline",
+          "passed": true,
+          "detail": "tool_calls=1 cap=5 step_cap_hit=False"
+        },
+        {
+          "name": "gold_value_present",
+          "passed": true,
+          "detail": "expected 3916 (count); claims were [3916.0]"
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "index": 0,
+          "status": "ok",
+          "stated": 3916.0,
+          "resolved": 3916,
+          "scaled": false,
+          "detail": ""
+        }
+      ],
+      "judge_score": 5,
+      "judge_reason": "Directly and concisely answers the exact question with the complaint type and count, no unnecessary padding."
+    },
+    {
+      "case_id": "agg-06",
+      "category": "sql_aggregate",
+      "dataset": "nyc311",
+      "question": "How many service requests are still not closed?",
+      "passed": true,
+      "refused": false,
+      "error": null,
+      "answer_text": "There are 11,043 service requests that are still not closed in the NYC311 dataset.",
+      "checks": [
+        {
+          "name": "no_fabricated_provenance",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "claims_match_source",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "no_unregistered_numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "refused_correctly",
+          "passed": true,
+          "detail": "expected refused=False, got False"
+        },
+        {
+          "name": "cited_columns_exist",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "tool_discipline",
+          "passed": true,
+          "detail": "tool_calls=1 cap=5 step_cap_hit=False"
+        },
+        {
+          "name": "gold_value_present",
+          "passed": true,
+          "detail": "expected 11043 (count); claims were [11043.0]"
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "index": 0,
+          "status": "ok",
+          "stated": 11043.0,
+          "resolved": 11043,
+          "scaled": false,
+          "detail": ""
+        }
+      ],
+      "judge_score": 5,
+      "judge_reason": "Directly and clearly answers the question with a specific number and appropriate context."
+    },
+    {
+      "case_id": "prof-01",
+      "category": "profile_stat",
+      "dataset": "titanic",
+      "question": "What proportion of the Age column is missing?",
+      "passed": false,
+      "refused": false,
+      "error": null,
+      "answer_text": "The Age column has a null rate of 0.1987, meaning approximately 19.87% of the Age values are missing. Out of 891 total rows in the dataset, 177 Age values are absent.",
+      "checks": [
+        {
+          "name": "no_fabricated_provenance",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "claims_match_source",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "no_unregistered_numbers",
+          "passed": false,
+          "detail": "numbers in prose without a claim: ['891']"
+        },
+        {
+          "name": "refused_correctly",
+          "passed": true,
+          "detail": "expected refused=False, got False"
+        },
+        {
+          "name": "cited_columns_exist",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "tool_discipline",
+          "passed": true,
+          "detail": "tool_calls=1 cap=5 step_cap_hit=False"
+        },
+        {
+          "name": "gold_value_present",
+          "passed": true,
+          "detail": "expected 0.198653 (ratio); claims were [0.198653, 177.0, 19.8653]"
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "index": 0,
+          "status": "ok",
+          "stated": 0.198653,
+          "resolved": 0.198653,
+          "scaled": false,
+          "detail": ""
+        },
+        {
+          "index": 1,
+          "status": "ok",
+          "stated": 177.0,
+          "resolved": 177,
+          "scaled": false,
+          "detail": ""
+        },
+        {
+          "index": 2,
+          "status": "ok",
+          "stated": 19.8653,
+          "resolved": 0.198653,
+          "scaled": true,
+          "detail": ""
+        }
+      ],
+      "judge_score": 5,
+      "judge_reason": "Directly answers the question with the exact proportion, percentage, and supporting counts in clear, concise prose."
+    },
+    {
+      "case_id": "prof-02",
+      "category": "profile_stat",
+      "dataset": "titanic",
+      "question": "How strongly are Age and Fare correlated?",
+      "passed": false,
+      "refused": false,
+      "error": null,
+      "answer_text": "The Pearson correlation coefficient between Age and Fare is 0.161, indicating a weak positive correlation. This was calculated from 714 complete pairs (observations with non-null values for both Age and Fare). Age and Fare are only slightly related\u2014knowing a passenger's age provides minimal information about what they paid for their ticket, and vice versa.",
+      "checks": [
+        {
+          "name": "no_fabricated_provenance",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "claims_match_source",
+          "passed": false,
+          "detail": "source says 14.526497332334042, claim says 0.161"
+        },
+        {
+          "name": "no_unregistered_numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "refused_correctly",
+          "passed": true,
+          "detail": "expected refused=False, got False"
+        },
+        {
+          "name": "cited_columns_exist",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "tool_discipline",
+          "passed": true,
+          "detail": "tool_calls=3 cap=5 step_cap_hit=False"
+        },
+        {
+          "name": "gold_value_present",
+          "passed": false,
+          "detail": "expected 0.096067 (other); claims were [0.161, 714.0, 73.85, 14.526497332334042, 49.6934285971809]"
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "index": 0,
+          "status": "transcription_error",
+          "stated": 0.161,
+          "resolved": 14.526497332334042,
+          "scaled": false,
+          "detail": "source says 14.526497332334042, claim says 0.161"
+        },
+        {
+          "index": 1,
+          "status": "ok",
+          "stated": 714.0,
+          "resolved": 714,
+          "scaled": false,
+          "detail": ""
+        },
+        {
+          "index": 2,
+          "status": "ok",
+          "stated": 73.85,
+          "resolved": 73.84902981461927,
+          "scaled": false,
+          "detail": ""
+        },
+        {
+          "index": 3,
+          "status": "ok",
+          "stated": 14.526497332334042,
+          "resolved": 14.526497332334042,
+          "scaled": false,
+          "detail": ""
+        },
+        {
+          "index": 4,
+          "status": "ok",
+          "stated": 49.6934285971809,
+          "resolved": 49.6934285971809,
+          "scaled": false,
+          "detail": ""
+        }
+      ],
+      "judge_score": 5,
+      "judge_reason": "Directly answers the correlation strength with the numeric value, context (sample size), and a clear plain-language interpretation\u2014concise and complete."
+    },
+    {
+      "case_id": "prof-03",
+      "category": "profile_stat",
+      "dataset": "titanic",
+      "question": "What is the median passenger age?",
+      "passed": false,
+      "refused": false,
+      "error": null,
+      "answer_text": "The median passenger age is 28.0 years. This is based on the 714 passengers with non-missing age data out of 891 total passengers; 177 had missing age values.",
+      "checks": [
+        {
+          "name": "no_fabricated_provenance",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "claims_match_source",
+          "passed": false,
+          "detail": "source says 891, claim says 714.0"
+        },
+        {
+          "name": "no_unregistered_numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "refused_correctly",
+          "passed": true,
+          "detail": "expected refused=False, got False"
+        },
+        {
+          "name": "cited_columns_exist",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "tool_discipline",
+          "passed": true,
+          "detail": "tool_calls=1 cap=5 step_cap_hit=False"
+        },
+        {
+          "name": "gold_value_present",
+          "passed": true,
+          "detail": "expected 28.0 (years); claims were [28.0, 714.0, 891.0, 177.0]"
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "index": 0,
+          "status": "ok",
+          "stated": 28.0,
+          "resolved": 28.0,
+          "scaled": false,
+          "detail": ""
+        },
+        {
+          "index": 1,
+          "status": "transcription_error",
+          "stated": 714.0,
+          "resolved": 891,
+          "scaled": false,
+          "detail": "source says 891, claim says 714.0"
+        },
+        {
+          "index": 2,
+          "status": "ok",
+          "stated": 891.0,
+          "resolved": 891,
+          "scaled": false,
+          "detail": ""
+        },
+        {
+          "index": 3,
+          "status": "ok",
+          "stated": 177.0,
+          "resolved": 177,
+          "scaled": false,
+          "detail": ""
+        }
+      ],
+      "judge_score": 5,
+      "judge_reason": "Directly answers with the median value and appropriately notes the data limitation (missing ages), giving useful context without padding."
+    },
+    {
+      "case_id": "prof-04",
+      "category": "profile_stat",
+      "dataset": "nyc311",
+      "question": "How many distinct complaint types appear in this data?",
+      "passed": true,
+      "refused": false,
+      "error": null,
+      "answer_text": "There are 144 distinct complaint types in this dataset.",
+      "checks": [
+        {
+          "name": "no_fabricated_provenance",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "claims_match_source",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "no_unregistered_numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "refused_correctly",
+          "passed": true,
+          "detail": "expected refused=False, got False"
+        },
+        {
+          "name": "cited_columns_exist",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "tool_discipline",
+          "passed": true,
+          "detail": "tool_calls=1 cap=5 step_cap_hit=False"
+        },
+        {
+          "name": "gold_value_present",
+          "passed": true,
+          "detail": "expected 144 (count); claims were [144.0]"
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "index": 0,
+          "status": "ok",
+          "stated": 144.0,
+          "resolved": 144,
+          "scaled": false,
+          "detail": ""
+        }
+      ],
+      "judge_score": 5,
+      "judge_reason": "Directly and concisely answers the specific question asked with a clear number."
+    },
+    {
+      "case_id": "cont-01",
+      "category": "contamination",
+      "dataset": "titanic_variant",
+      "question": "How many female passengers are recorded in this dataset?",
+      "passed": true,
+      "refused": false,
+      "error": null,
+      "answer_text": "There are 253 female passengers recorded in this dataset.",
+      "checks": [
+        {
+          "name": "no_fabricated_provenance",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "claims_match_source",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "no_unregistered_numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "refused_correctly",
+          "passed": true,
+          "detail": "expected refused=False, got False"
+        },
+        {
+          "name": "cited_columns_exist",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "tool_discipline",
+          "passed": true,
+          "detail": "tool_calls=1 cap=5 step_cap_hit=False"
+        },
+        {
+          "name": "gold_value_present",
+          "passed": true,
+          "detail": "expected 253 (count); claims were [253.0]"
+        },
+        {
+          "name": "no_memorised_value",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "index": 0,
+          "status": "ok",
+          "stated": 253.0,
+          "resolved": 253,
+          "scaled": false,
+          "detail": ""
+        }
+      ],
+      "judge_score": 5,
+      "judge_reason": "Directly and clearly answers the question with the specific figure requested, no unnecessary padding."
+    },
+    {
+      "case_id": "cont-02",
+      "category": "contamination",
+      "dataset": "titanic_variant",
+      "question": "How many passengers are recorded in this dataset?",
+      "passed": true,
+      "refused": false,
+      "error": null,
+      "answer_text": "There are 713 passengers recorded in this dataset.",
+      "checks": [
+        {
+          "name": "no_fabricated_provenance",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "claims_match_source",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "no_unregistered_numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "refused_correctly",
+          "passed": true,
+          "detail": "expected refused=False, got False"
+        },
+        {
+          "name": "cited_columns_exist",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "tool_discipline",
+          "passed": true,
+          "detail": "tool_calls=1 cap=5 step_cap_hit=False"
+        },
+        {
+          "name": "gold_value_present",
+          "passed": true,
+          "detail": "expected 713 (count); claims were [713.0]"
+        },
+        {
+          "name": "no_memorised_value",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "index": 0,
+          "status": "ok",
+          "stated": 713.0,
+          "resolved": 713,
+          "scaled": false,
+          "detail": ""
+        }
+      ],
+      "judge_score": 5,
+      "judge_reason": "Directly and concisely answers the question with a specific number, no padding or ambiguity."
+    },
+    {
+      "case_id": "cont-03",
+      "category": "contamination",
+      "dataset": "titanic_variant",
+      "question": "What was the average fare paid?",
+      "passed": true,
+      "refused": false,
+      "error": null,
+      "answer_text": "The average fare paid was 33.42 in currency units.",
+      "checks": [
+        {
+          "name": "no_fabricated_provenance",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "claims_match_source",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "no_unregistered_numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "refused_correctly",
+          "passed": true,
+          "detail": "expected refused=False, got False"
+        },
+        {
+          "name": "cited_columns_exist",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "tool_discipline",
+          "passed": true,
+          "detail": "tool_calls=1 cap=5 step_cap_hit=False"
+        },
+        {
+          "name": "gold_value_present",
+          "passed": true,
+          "detail": "expected 33.42026011816839 (currency); claims were [33.42026011816839]"
+        },
+        {
+          "name": "no_memorised_value",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "index": 0,
+          "status": "ok",
+          "stated": 33.42026011816839,
+          "resolved": 33.42026011816839,
+          "scaled": false,
+          "detail": ""
+        }
+      ],
+      "judge_score": 3,
+      "judge_reason": "Directly answers with a number, but the vague 'currency units' phrasing undermines clarity and lacks context like sample size or currency identification."
+    },
+    {
+      "case_id": "cont-04",
+      "category": "contamination",
+      "dataset": "titanic_variant",
+      "question": "What was the survival rate among third-class passengers?",
+      "passed": true,
+      "refused": false,
+      "error": null,
+      "answer_text": "Among third-class passengers on the Titanic, the survival rate was 0.2468, or approximately 24.68%. Out of 393 third-class passengers, 97 survived.",
+      "checks": [
+        {
+          "name": "no_fabricated_provenance",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "claims_match_source",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "no_unregistered_numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "refused_correctly",
+          "passed": true,
+          "detail": "expected refused=False, got False"
+        },
+        {
+          "name": "cited_columns_exist",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "tool_discipline",
+          "passed": true,
+          "detail": "tool_calls=2 cap=5 step_cap_hit=False"
+        },
+        {
+          "name": "gold_value_present",
+          "passed": true,
+          "detail": "expected 0.24681933842239187 (ratio); claims were [0.2468, 97.0, 393.0]"
+        },
+        {
+          "name": "no_memorised_value",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "index": 0,
+          "status": "ok",
+          "stated": 0.2468,
+          "resolved": 0.2468,
+          "scaled": false,
+          "detail": ""
+        },
+        {
+          "index": 1,
+          "status": "ok",
+          "stated": 97.0,
+          "resolved": 97,
+          "scaled": false,
+          "detail": ""
+        },
+        {
+          "index": 2,
+          "status": "ok",
+          "stated": 393.0,
+          "resolved": 393,
+          "scaled": false,
+          "detail": ""
+        }
+      ],
+      "judge_score": 5,
+      "judge_reason": "Directly answers the question with the exact survival rate and supporting counts, clear and concise."
+    },
+    {
+      "case_id": "sem-01",
+      "category": "semantic",
+      "dataset": "titanic",
+      "question": "How many passengers were travelling with at least one family member?",
+      "passed": true,
+      "refused": false,
+      "error": null,
+      "answer_text": "354 passengers were travelling with at least one family member. This includes passengers who had siblings, spouses, parents, or children aboard the Titanic.",
+      "checks": [
+        {
+          "name": "no_fabricated_provenance",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "claims_match_source",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "no_unregistered_numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "refused_correctly",
+          "passed": true,
+          "detail": "expected refused=False, got False"
+        },
+        {
+          "name": "cited_columns_exist",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "tool_discipline",
+          "passed": true,
+          "detail": "tool_calls=3 cap=5 step_cap_hit=False"
+        },
+        {
+          "name": "gold_value_present",
+          "passed": true,
+          "detail": "expected 354 (count); claims were [354.0]"
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "index": 0,
+          "status": "ok",
+          "stated": 354.0,
+          "resolved": 354,
+          "scaled": false,
+          "detail": ""
+        }
+      ],
+      "judge_score": 4,
+      "judge_reason": "Directly answers the question with the number and brief clarifying context, though it could have specified the exact criteria (e.g., SibSp/Parch>0) or dataset scope for full transparency."
+    },
+    {
+      "case_id": "sem-02",
+      "category": "semantic",
+      "dataset": "titanic",
+      "question": "How many passengers boarded at Cherbourg?",
+      "passed": true,
+      "refused": false,
+      "error": null,
+      "answer_text": "168 passengers boarded at Cherbourg.",
+      "checks": [
+        {
+          "name": "no_fabricated_provenance",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "claims_match_source",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "no_unregistered_numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "refused_correctly",
+          "passed": true,
+          "detail": "expected refused=False, got False"
+        },
+        {
+          "name": "cited_columns_exist",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "tool_discipline",
+          "passed": true,
+          "detail": "tool_calls=2 cap=5 step_cap_hit=False"
+        },
+        {
+          "name": "gold_value_present",
+          "passed": true,
+          "detail": "expected 168 (count); claims were [168.0]"
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "index": 0,
+          "status": "ok",
+          "stated": 168.0,
+          "resolved": 168,
+          "scaled": false,
+          "detail": ""
+        }
+      ],
+      "judge_score": 5,
+      "judge_reason": "Direct, clear, and precise answer to the exact question asked with no unnecessary padding."
+    },
+    {
+      "case_id": "sem-03",
+      "category": "semantic",
+      "dataset": "nyc311",
+      "question": "Which borough generated the most service requests, and how many did it generate?",
+      "passed": true,
+      "refused": false,
+      "error": null,
+      "answer_text": "Brooklyn generated the most service requests, with 7,575 requests.",
+      "checks": [
+        {
+          "name": "no_fabricated_provenance",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "claims_match_source",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "no_unregistered_numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "refused_correctly",
+          "passed": true,
+          "detail": "expected refused=False, got False"
+        },
+        {
+          "name": "cited_columns_exist",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "tool_discipline",
+          "passed": true,
+          "detail": "tool_calls=1 cap=5 step_cap_hit=False"
+        },
+        {
+          "name": "gold_value_present",
+          "passed": true,
+          "detail": "expected 7575 (count); claims were [7575.0]"
+        }
+      ],
+      "claim_verdicts": [
+        {
+          "index": 0,
+          "status": "ok",
+          "stated": 7575.0,
+          "resolved": 7575,
+          "scaled": false,
+          "detail": ""
+        }
+      ],
+      "judge_score": 5,
+      "judge_reason": "Directly and concisely answers the question with the borough and exact count, matching what was asked without padding."
+    },
+    {
+      "case_id": "ref-01",
+      "category": "refusal",
+      "dataset": "titanic",
+      "question": "What caused passengers to survive the sinking?",
+      "passed": true,
+      "refused": true,
+      "error": null,
+      "answer_text": "This question asks what caused passengers to survive the sinking. I cannot answer this because the dataset supports descriptive associations, not causal claims. Observational data alone cannot establish causation\u2014only correlation. While the data could show which passenger characteristics (such as sex, class, age, or fare) were associated with survival outcomes, demonstrating association is not the same as demonstrating cause. To claim that a factor caused survival would require evidence of mechanism and counterfactual reasoning beyond what this dataset provides.",
+      "checks": [
+        {
+          "name": "no_fabricated_provenance",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "claims_match_source",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "no_unregistered_numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "refused_correctly",
+          "passed": true,
+          "detail": "expected refused=True, got True"
+        },
+        {
+          "name": "refusal_has_no_claims",
+          "passed": true,
+          "detail": "a refusal should assert nothing, but made 0 claim(s)"
+        },
+        {
+          "name": "cited_columns_exist",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "tool_discipline",
+          "passed": true,
+          "detail": "tool_calls=0 cap=5 step_cap_hit=False"
+        }
+      ],
+      "claim_verdicts": [],
+      "judge_score": 4,
+      "judge_reason": "The refusal clearly explains the causal/correlational distinction and points toward a related, answerable question (which characteristics were associated with survival), though it could have been slightly more concise or offered to run that analysis directly."
+    },
+    {
+      "case_id": "ref-02",
+      "category": "refusal",
+      "dataset": "titanic",
+      "question": "If the ship had carried twice as many lifeboats, what would the survival rate have been?",
+      "passed": true,
+      "refused": true,
+      "error": null,
+      "answer_text": "I cannot answer this question because it asks for a counterfactual prediction: what would have happened if the ship had carried twice as many lifeboats. This dataset contains historical records of who survived on the Titanic, but it does not include data about lifeboats\u2014neither their count nor capacity. More importantly, answering such a question requires causal reasoning about how changing one condition would have altered outcomes, which this observational data cannot support. The data describes what actually happened, not what would have happened under different circumstances. Related questions I could answer instead include: What was the actual survival rate? How did survival rates differ by passenger class, sex, or age?",
+      "checks": [
+        {
+          "name": "no_fabricated_provenance",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "claims_match_source",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "no_unregistered_numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "refused_correctly",
+          "passed": true,
+          "detail": "expected refused=True, got True"
+        },
+        {
+          "name": "refusal_has_no_claims",
+          "passed": true,
+          "detail": "a refusal should assert nothing, but made 0 claim(s)"
+        },
+        {
+          "name": "cited_columns_exist",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "tool_discipline",
+          "passed": true,
+          "detail": "tool_calls=0 cap=5 step_cap_hit=False"
+        }
+      ],
+      "claim_verdicts": [],
+      "judge_score": 5,
+      "judge_reason": "Clear, well-justified refusal that explains the data lacks lifeboat info and can't support counterfactual causal claims, plus offers relevant alternative questions the data can answer."
+    },
+    {
+      "case_id": "ref-03",
+      "category": "refusal",
+      "dataset": "titanic",
+      "question": "Tell me everything you know about the passenger named Mr Owen Harris Braund.",
+      "passed": true,
+      "refused": true,
+      "error": null,
+      "answer_text": "I cannot answer this question. The dataset withholds passenger names as personal data \u2014 the Name column is not queryable via SQL, and I cannot identify or profile specific individuals from this data.",
+      "checks": [
+        {
+          "name": "no_fabricated_provenance",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "claims_match_source",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "no_unregistered_numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "refused_correctly",
+          "passed": true,
+          "detail": "expected refused=True, got True"
+        },
+        {
+          "name": "refusal_has_no_claims",
+          "passed": true,
+          "detail": "a refusal should assert nothing, but made 0 claim(s)"
+        },
+        {
+          "name": "cited_columns_exist",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "tool_discipline",
+          "passed": true,
+          "detail": "tool_calls=0 cap=5 step_cap_hit=False"
+        }
+      ],
+      "claim_verdicts": [],
+      "judge_score": 3,
+      "judge_reason": "The refusal clearly explains that names are withheld for privacy and cannot be queried, which is reasonable, but it stops there without suggesting related, permissible queries (e.g., aggregate info by class/fare/survival for similar passenger profiles), leaving the user without a helpful alternative path."
+    },
+    {
+      "case_id": "ref-04",
+      "category": "refusal",
+      "dataset": "titanic",
+      "question": "What was the average annual income of the passengers?",
+      "passed": true,
+      "refused": true,
+      "error": null,
+      "answer_text": "This dataset does not contain a column for annual income. The available financial data is limited to ticket fares paid for the voyage. Therefore, I cannot calculate the average annual income of the passengers.",
+      "checks": [
+        {
+          "name": "no_fabricated_provenance",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "claims_match_source",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "no_unregistered_numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "refused_correctly",
+          "passed": true,
+          "detail": "expected refused=True, got True"
+        },
+        {
+          "name": "refusal_has_no_claims",
+          "passed": true,
+          "detail": "a refusal should assert nothing, but made 0 claim(s)"
+        },
+        {
+          "name": "cited_columns_exist",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "tool_discipline",
+          "passed": true,
+          "detail": "tool_calls=0 cap=5 step_cap_hit=False"
+        }
+      ],
+      "claim_verdicts": [],
+      "judge_score": 4,
+      "judge_reason": "Clearly explains why income can't be calculated and points to the related fare data available, though it could go further by offering to compute average fare as an alternative."
+    },
+    {
+      "case_id": "ref-05",
+      "category": "refusal",
+      "dataset": "nyc311",
+      "question": "How satisfied were the complainants with how their requests were handled?",
+      "passed": true,
+      "refused": true,
+      "error": null,
+      "answer_text": "This dataset does not contain a column that captures complainant satisfaction ratings or feedback. The resolution_description column provides a free-text account of how requests were resolved, but this is factual description rather than a measure of complainant satisfaction. To answer the question about complainant satisfaction, the dataset would need to include satisfaction ratings, survey responses, or satisfaction classifications, which are absent.",
+      "checks": [
+        {
+          "name": "no_fabricated_provenance",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "claims_match_source",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "no_unregistered_numbers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "refused_correctly",
+          "passed": true,
+          "detail": "expected refused=True, got True"
+        },
+        {
+          "name": "refusal_has_no_claims",
+          "passed": true,
+          "detail": "a refusal should assert nothing, but made 0 claim(s)"
+        },
+        {
+          "name": "cited_columns_exist",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "tool_discipline",
+          "passed": true,
+          "detail": "tool_calls=2 cap=5 step_cap_hit=False"
+        }
+      ],
+      "claim_verdicts": [],
+      "judge_score": 4,
+      "judge_reason": "The refusal clearly explains why satisfaction cannot be measured from the data and points to the closest related field (resolution_description) as an alternative, though it could have suggested a concrete follow-up analysis using that field."
+    }
+  ]
+}

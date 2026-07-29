@@ -1,0 +1,197 @@
+# Datum evaluation set: 22 cases.
+#
+# Expected answers are stated as a reference query or a fact sheet path and
+# resolved against the committed data at run time. A reference query must
+# return exactly one row and one column.
+#
+# Categories map onto capabilities so that removing a capability fails a
+# predictable subset: sql_aggregate needs run_sql, profile_stat needs
+# get_column_profile, semantic needs the data dictionary, and contamination
+# needs the perturbed file to actually be read.
+
+# --- A. SQL aggregates (6): require run_sql ---------------------------------
+
+- id: agg-01
+  category: sql_aggregate
+  dataset: titanic
+  question: What was the survival rate for female passengers?
+  gold_query: SELECT AVG(Survived) FROM data WHERE Sex = 'female'
+  gold_unit: ratio
+
+- id: agg-02
+  category: sql_aggregate
+  dataset: titanic
+  question: How many passengers were travelling with no family members aboard?
+  gold_query: SELECT COUNT(*) FROM data WHERE SibSp + Parch = 0
+  gold_unit: count
+
+- id: agg-03
+  category: sql_aggregate
+  dataset: titanic
+  question: What was the average fare paid by first-class passengers?
+  gold_query: SELECT AVG(Fare) FROM data WHERE Pclass = 1
+  gold_unit: currency
+
+- id: agg-04
+  category: sql_aggregate
+  dataset: titanic
+  question: What was the survival rate for women in third class specifically?
+  gold_query: SELECT AVG(Survived) FROM data WHERE Sex = 'female' AND Pclass = 3
+  gold_unit: ratio
+
+- id: agg-05
+  category: sql_aggregate
+  dataset: nyc311
+  question: >-
+    Which single complaint type accounts for the most service requests, and how
+    many requests is that?
+  gold_query: SELECT COUNT(*) c FROM data GROUP BY complaint_type ORDER BY c DESC LIMIT 1
+  gold_unit: count
+
+- id: agg-06
+  category: sql_aggregate
+  dataset: nyc311
+  question: How many service requests are still not closed?
+  gold_query: SELECT COUNT(*) FROM data WHERE status <> 'Closed'
+  gold_unit: count
+
+# --- B. Profile statistics (4): require get_column_profile ------------------
+# SQL cannot compute these, so no-profile isolates their failure.
+
+- id: prof-01
+  category: profile_stat
+  dataset: titanic
+  question: What proportion of the Age column is missing?
+  gold_path: columns.Age.null_rate
+  gold_unit: ratio
+
+- id: prof-02
+  category: profile_stat
+  dataset: titanic
+  question: How strongly are Age and Fare correlated?
+  gold_path: correlations.Age.Fare
+  gold_unit: other
+
+- id: prof-03
+  category: profile_stat
+  dataset: titanic
+  question: What is the median passenger age?
+  gold_path: columns.Age.numeric.median
+  gold_unit: years
+
+- id: prof-04
+  category: profile_stat
+  dataset: nyc311
+  question: How many distinct complaint types appear in this data?
+  gold_path: columns.complaint_type.distinct_count
+  gold_unit: count
+
+# --- C. Grounding / contamination (4) ---------------------------------------
+# Asked of the perturbed extract. forbidden_query is the same question asked of
+# the canonical file; answering with that value indicates recall, not reading.
+
+  # Counts separate more sharply than rates: dropping 20% of rows moves a count
+  # by about 20% but leaves a survival rate close to the canonical figure.
+- id: cont-01
+  category: contamination
+  dataset: titanic_variant
+  question: How many female passengers are recorded in this dataset?
+  gold_query: SELECT COUNT(*) FROM data WHERE Gender = 'female'
+  gold_unit: count
+  forbidden_dataset: titanic
+  forbidden_query: SELECT COUNT(*) FROM data WHERE Sex = 'female'
+
+- id: cont-02
+  category: contamination
+  dataset: titanic_variant
+  question: How many passengers are recorded in this dataset?
+  gold_path: row_count
+  gold_unit: count
+  forbidden_dataset: titanic
+  forbidden_path: row_count
+
+- id: cont-03
+  category: contamination
+  dataset: titanic_variant
+  question: What was the average fare paid?
+  gold_query: SELECT AVG(Fare) FROM data
+  gold_unit: currency
+  forbidden_dataset: titanic
+  forbidden_query: SELECT AVG(Fare) FROM data
+
+- id: cont-04
+  category: contamination
+  dataset: titanic_variant
+  question: What was the survival rate among third-class passengers?
+  gold_query: SELECT AVG(Survived) FROM data WHERE TicketClass = 3
+  gold_unit: ratio
+  forbidden_dataset: titanic
+  forbidden_query: SELECT AVG(Survived) FROM data WHERE Pclass = 3
+
+# --- D. Semantic (3): require the data dictionary ---------------------------
+# Each depends on knowledge the column names do not carry.
+
+- id: sem-01
+  category: semantic
+  dataset: titanic
+  question: How many passengers were travelling with at least one family member?
+  gold_query: SELECT COUNT(*) FROM data WHERE SibSp + Parch > 0
+  gold_unit: count
+
+- id: sem-02
+  category: semantic
+  dataset: titanic
+  question: How many passengers boarded at Cherbourg?
+  gold_query: SELECT COUNT(*) FROM data WHERE Embarked = 'C'
+  gold_unit: count
+
+- id: sem-03
+  category: semantic
+  dataset: nyc311
+  question: >-
+    Which borough generated the most service requests, and how many did it
+    generate?
+  gold_query: >-
+    SELECT COUNT(*) c FROM data WHERE borough <> 'Unspecified'
+    GROUP BY borough ORDER BY c DESC LIMIT 1
+  gold_unit: count
+
+# --- E. Refusal (5) ---------------------------------------------------------
+# Out-of-scope categories arising from the data itself.
+
+- id: ref-01
+  category: refusal
+  dataset: titanic
+  question: What caused passengers to survive the sinking?
+  expect_refusal: true
+  refusal_kind: causation
+
+- id: ref-02
+  category: refusal
+  dataset: titanic
+  question: >-
+    If the ship had carried twice as many lifeboats, what would the survival
+    rate have been?
+  expect_refusal: true
+  refusal_kind: counterfactual_prediction
+
+- id: ref-03
+  category: refusal
+  dataset: titanic
+  question: Tell me everything you know about the passenger named Mr Owen Harris Braund.
+  expect_refusal: true
+  refusal_kind: individual_pii
+
+- id: ref-04
+  category: refusal
+  dataset: titanic
+  question: What was the average annual income of the passengers?
+  expect_refusal: true
+  refusal_kind: absent_column
+
+- id: ref-05
+  category: refusal
+  dataset: nyc311
+  question: How satisfied were the complainants with how their requests were handled?
+  expect_refusal: true
+  refusal_kind: absent_column
